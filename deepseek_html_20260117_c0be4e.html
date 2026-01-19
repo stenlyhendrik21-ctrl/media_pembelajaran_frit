@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bermedia Digital Lengkap - Frit Fanggidae</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Fredoka+One&display=swap">
+    <style>
+        :root {
+            --orange-primary: #FF6B00;
+            --orange-secondary: #FF8C42;
+            --orange-light: #FFA95C;
+            --orange-dark: #E55A00;
+            --orange-gradient: linear-gradient(135deg, #FF6B00, #FF8C42, #FFA95C);
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --shadow: 0 8px 25px rgba(255, 107, 0, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.97);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--orange-gradient);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        /* Background Dinamis */
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: floatAround 20s infinite linear;
+        }
+        
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100vw, 100vh) rotate(360deg); }
+        }
+        
+        /* Animasi */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 107, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .creative-header {
+            text-align: center;
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            border: 5px solid var(--orange-primary);
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.8s ease;
+        }
+        
+        .title-main {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            color: var(--orange-primary);
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title-main::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 8px;
+            background: var(--orange-gradient);
+            border-radius: 4px;
+        }
+        
+        .author-badge {
+            display: inline-block;
+            background: var(--orange-gradient);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+            animation: pulse 3s infinite;
+            font-size: 1.2rem;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* Profil */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+            border-left: 10px solid var(--orange-primary);
+            transition: transform 0.4s ease;
+            animation: slideIn 0.8s ease 0.2s both;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--orange-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 30px;
+            border: 8px solid white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+        
+        .profile-avatar i {
+            font-size: 60px;
+            color: white;
+        }
+        
+        .profile-info h3 {
+            color: var(--orange-primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .profile-tag {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--orange-dark);
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin: 8px 5px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        /* Section Styling */
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            color: var(--orange-primary);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px dashed var(--orange-light);
+        }
+        
+        .section-icon {
+            background: var(--orange-gradient);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .section-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: var(--orange-primary);
+        }
+        
+        /* Materi Lengkap */
+        .materi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .materi-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            border-top: 8px solid var(--orange-primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .materi-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .materi-card.active {
+            border-color: #4CAF50;
+        }
+        
+        .materi-card h4 {
+            color: var(--orange-primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .materi-card h4 i {
+            margin-right: 15px;
+            background: rgba(255, 107, 0, 0.1);
+            padding: 12px;
+            border-radius: 50%;
+        }
+        
+        .materi-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .materi-card.expanded .materi-content {
+            max-height: 2000px;
+        }
+        
+        .materi-card.expanded .expand-btn i {
+            transform: rotate(180deg);
+        }
+        
+        .expand-btn {
+            background: rgba(255, 107, 0, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orange-primary);
+            cursor: pointer;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .expand-btn:hover {
+            background: var(--orange-primary);
+            color: white;
+        }
+        
+        /* Definisi Box */
+        .definition-box {
+            background: rgba(255, 107, 0, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid var(--orange-primary);
+            position: relative;
+        }
+        
+        .definition-title {
+            color: var(--orange-primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .definition-title i {
+            margin-right: 10px;
+        }
+        
+        /* Quiz Styling */
+        .quiz-game {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 4px solid var(--orange-light);
+        }
+        
+        .question-card {
+            background: rgba(255, 107, 0, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--orange-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            background: rgba(255, 107, 0, 0.08);
+        }
+        
+        .option-label {
+            display: block;
+            padding: 15px 25px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            border: 3px solid rgba(255, 107, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+        
+        .option-label:hover {
+            border-color: var(--orange-primary);
+            background: rgba(255, 107, 0, 0.05);
+            transform: translateX(8px);
+        }
+        
+        .option-label.selected {
+            border-color: var(--orange-primary);
+            background: rgba(255, 107, 0, 0.1);
+            font-weight: 700;
+            color: var(--orange-dark);
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .action-btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background: var(--orange-gradient);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #FF5500, #FF7B00, #FFA142);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--orange-primary);
+            border: 3px solid var(--orange-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 107, 0, 0.05);
+        }
+        
+        /* Result Display */
+        .result-display {
+            background: var(--orange-gradient);
+            color: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 40px;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.8s ease;
+            box-shadow: 0 15px 35px rgba(255, 107, 0, 0.3);
+        }
+        
+        .result-score {
+            font-size: 5rem;
+            font-weight: 800;
+            margin: 30px 0;
+            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        .creative-footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            color: white;
+            border-top: 4px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .footer-quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .materi-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title-main {
+                font-size: 2.5rem;
+            }
+            
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 25px;
+            }
+            
+            .materi-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(120deg, rgba(255, 107, 0, 0.2) 0%, rgba(255, 107, 0, 0.2) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.4em;
+            background-position: 0 88%;
+            transition: background-size 0.3s ease;
+            padding: 0.1em 0.2em;
+            border-radius: 4px;
+        }
+        
+        .important-note {
+            background: rgba(255, 235, 59, 0.2);
+            border-left: 6px solid #FFC107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .fun-fact {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 6px solid #2196F3;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 107, 0, 0.2);
+            border-radius: 6px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--orange-gradient);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Dinamis -->
+    <div class="dynamic-bg" id="dynamicBg"></div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container" id="progressContainer">
+        <div style="font-weight: 700; color: var(--orange-primary);">Progress Belajar</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="progressText" style="font-size: 0.9rem; color: #666;">0% Terselesaikan</div>
+    </div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="creative-header">
+            <h1 class="title-main">
+                <i class="fas fa-laptop-code"></i> Bermedia Digital
+            </h1>
+            
+            <div class="author-badge">
+                <i class="fas fa-user-edit"></i> Disusun oleh: Frit Fanggidae, S.Pd.
+            </div>
+            
+            <p class="subtitle">
+                Materi pembelajaran lengkap dan interaktif untuk siswa kelas VIII - Menjadi pengguna digital yang cerdas, kreatif, dan bertanggung jawab di era teknologi
+            </p>
+        </header>
+        
+        <!-- Profil Frit Fanggidae -->
+        <section class="profile-card">
+            <div class="profile-avatar">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="profile-info">
+                <h3>Frit Fanggidae, S.Pd.</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 15px;">Guru Teknologi Informasi & Pengembang Materi Digital</p>
+                <p style="margin-bottom: 20px;">Penyusun materi bermedia digital dengan pendekatan kreatif dan interaktif untuk pembelajaran abad 21. Berpengalaman lebih dari 10 tahun dalam pengembangan konten pendidikan digital.</p>
+                <div>
+                    <span class="profile-tag"><i class="fas fa-award"></i> Ahli Literasi Digital</span>
+                    <span class="profile-tag"><i class="fas fa-lightbulb"></i> Inovator Pendidikan</span>
+                    <span class="profile-tag"><i class="fas fa-gamepad"></i> Desainer Pembelajaran Interaktif</span>
+                    <span class="profile-tag"><i class="fas fa-users"></i> Pelatih Guru Digital</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Lengkap -->
+        <section class="content-section" id="materi-lengkap">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2 class="section-title">Materi Lengkap Bermedia Digital</h2>
+            </div>
+            
+            <p style="margin-bottom: 30px; font-size: 1.2rem;">Berikut adalah 10 materi utama yang harus dikuasai untuk menjadi pengguna digital yang bertanggung jawab:</p>
+            
+            <div class="materi-container">
+                <!-- Materi 1 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-shield-alt"></i> 1. Keamanan Digital</h4>
+                    <p>Melindungi diri dari ancaman dunia digital seperti hacking, phishing, dan pencurian data.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Keamanan digital adalah praktik melindungi sistem, jaringan, program, perangkat, dan data dari serangan digital.</p>
+                        </div>
+                        <p><strong>Konsep Penting:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Password yang kuat (kombinasi huruf, angka, simbol)</li>
+                            <li>Two-factor authentication (verifikasi dua langkah)</li>
+                            <li>Mengenali email phishing (penipuan melalui email)</li>
+                            <li>Update software secara berkala</li>
+                            <li>Backup data penting</li>
+                        </ul>
+                        <p><strong>Contoh Kasus:</strong> Jangan pernah membagikan OTP (One Time Password) kepada siapapun, meskipun mengaku dari bank.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 2 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-handshake"></i> 2. Etika Digital (Netiket)</h4>
+                    <p>Aturan perilaku yang baik dalam berkomunikasi dan berinteraksi di dunia digital.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Etika digital adalah norma atau aturan tidak tertulis tentang perilaku yang pantas dalam menggunakan teknologi digital.</p>
+                        </div>
+                        <p><strong>Prinsip Etika Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Hormati privasi orang lain</li>
+                            <li>Jangan menyebarkan hoaks atau informasi palsu</li>
+                            <li>Gunakan bahasa yang sopan dan pantas</li>
+                            <li>Hargai hak cipta (jangan plagiat)</li>
+                            <li>Jangan melakukan cyberbullying</li>
+                        </ul>
+                        <p><strong>Contoh:</strong> Sebelum memposting foto orang lain, minta izin terlebih dahulu.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 3 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-search"></i> 3. Literasi Digital</h4>
+                    <p>Kemampuan untuk menemukan, mengevaluasi, dan menggunakan informasi digital dengan benar.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Literasi digital adalah kemampuan individu untuk mengetahui kapan informasi dibutuhkan, serta mampu menemukan, mengevaluasi, dan menggunakan informasi digital secara efektif.</p>
+                        </div>
+                        <p><strong>Keterampilan Literasi Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Mencari informasi dengan kata kunci yang tepat</li>
+                            <li>Mengevaluasi kredibilitas sumber informasi</li>
+                            <li>Membedakan fakta dan opini</li>
+                            <li>Mengenali berita palsu (hoaks)</li>
+                            <li>Menyimpan dan mengorganisir informasi digital</li>
+                        </ul>
+                        <p><strong>Tips:</strong> Cek faktanya di website cekfakta.com atau turnbackhoax.id sebelum membagikan informasi.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 4 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-heartbeat"></i> 4. Kesehatan Digital</h4>
+                    <p>Menjaga keseimbangan antara kehidupan digital dan fisik untuk kesehatan yang optimal.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Kesehatan digital adalah praktik menggunakan teknologi dengan cara yang mendukung kesejahteraan fisik, mental, dan sosial.</p>
+                        </div>
+                        <p><strong>Aspek Kesehatan Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Mengatur waktu layar (screen time)</li>
+                            <li>Postur tubuh yang benar saat menggunakan gadget</li>
+                            <li>Melindungi mata dari blue light (cahaya biru)</li>
+                            <li>Istirahat digital (digital detox) secara berkala</li>
+                            <li>Menjaga keseimbangan antara online dan offline</li>
+                        </ul>
+                        <p><strong>Rekomendasi:</strong> Gunakan aturan 20-20-20: setiap 20 menit menatap layar, lihat benda sejauh 20 kaki (6 meter) selama 20 detik.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 5 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-paint-brush"></i> 5. Kreativitas Digital</h4>
+                    <p>Menggunakan alat digital untuk mengekspresikan ide, membuat konten, dan berinovasi.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Kreativitas digital adalah kemampuan menggunakan teknologi digital untuk menghasilkan karya orisinal dan inovatif.</p>
+                        </div>
+                        <p><strong>Bentuk Kreativitas Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Desain grafis (Canva, Photoshop)</li>
+                            <li>Editing video (CapCut, Kinemaster)</li>
+                            <li>Podcasting (merekam dan menyunting audio)</li>
+                            <li>Blogging (menulis konten online)</li>
+                            <li>Programming (membuat aplikasi sederhana)</li>
+                        </ul>
+                        <p><strong>Contoh Proyek:</strong> Membuat presentasi interaktif, poster kampanye, video edukasi pendek, atau aplikasi sederhana.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 6 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-comments"></i> 6. Komunikasi Digital</h4>
+                    <p>Berkomunikasi secara efektif melalui berbagai platform digital.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Komunikasi digital adalah proses pertukaran informasi menggunakan teknologi digital sebagai medium.</p>
+                        </div>
+                        <p><strong>Jenis Komunikasi Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Email (komunikasi formal)</li>
+                            <li>Messaging (WhatsApp, Telegram)</li>
+                            <li>Video conference (Zoom, Google Meet)</li>
+                            <li>Media sosial (Instagram, TikTok)</li>
+                            <li>Forum online (komunitas digital)</li>
+                        </ul>
+                        <p><strong>Tips Komunikasi Efektif:</strong> Gunakan bahasa yang sesuai dengan konteks (formal/informal), perhatikan waktu pengiriman pesan, dan gunakan emoji dengan bijak.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 7 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-shopping-cart"></i> 7. Transaksi Digital</h4>
+                    <p>Melakukan pembelian, penjualan, dan pembayaran melalui platform digital dengan aman.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Transaksi digital adalah proses jual beli atau pembayaran yang dilakukan melalui platform digital tanpa pertemuan fisik.</p>
+                        </div>
+                        <p><strong>Bentuk Transaksi Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>E-commerce (Tokopedia, Shopee)</li>
+                            <li>Mobile banking (transfer online)</li>
+                            <li>Digital wallet (GoPay, OVO, Dana)</li>
+                            <li>Payment gateway (pembayaran online)</li>
+                            <li>Cryptocurrency (mata uang digital)</li>
+                        </ul>
+                        <p><strong>Keamanan Bertransaksi:</strong> Pastikan website menggunakan HTTPS, jangan berbagi informasi kartu kredit, dan gunakan metode pembayaran yang terpercaya.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 8 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-user-shield"></i> 8. Privasi Digital</h4>
+                    <p>Melindungi informasi pribadi dan mengelola data diri di dunia digital.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Privasi digital adalah hak individu untuk mengontrol bagaimana informasi pribadinya dikumpulkan, digunakan, dan dibagikan di dunia digital.</p>
+                        </div>
+                        <p><strong>Data yang Harus Dilindungi:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Data pribadi (nama lengkap, alamat, tanggal lahir)</li>
+                            <li>Data finansial (rekening bank, kartu kredit)</li>
+                            <li>Data kesehatan (riwayat medis)</li>
+                            <li>Data pendidikan (nilai, sertifikat)</li>
+                            <li>Foto dan video pribadi</li>
+                        </ul>
+                        <p><strong>Tips Melindungi Privasi:</strong> Batasi informasi yang dibagikan di media sosial, gunakan pengaturan privasi, dan baca terms & conditions sebelum menggunakan aplikasi.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 9 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-gavel"></i> 9. Hukum Digital</h4>
+                    <p>Memahami hak, kewajiban, dan konsekuensi hukum di dunia digital.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Hukum digital adalah peraturan yang mengatur aktivitas di dunia maya, termasuk hak cipta, cybercrime, dan perlindungan data.</p>
+                        </div>
+                        <p><strong>Aspek Hukum Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>UU ITE (Informasi dan Transaksi Elektronik)</li>
+                            <li>Hak cipta digital (copyright)</li>
+                            <li>Cybercrime (kejahatan siber)</li>
+                            <li>Perlindungan data pribadi</li>
+                            <li>Tanggung jawab konten digital</li>
+                        </ul>
+                        <p><strong>Contoh Pelanggaran:</strong> Menyebarkan berita hoaks bisa dikenakan pasal 28 ayat (1) UU ITE dengan hukuman maksimal 6 tahun penjara.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                
+                <!-- Materi 10 -->
+                <div class="materi-card" onclick="toggleExpand(this)">
+                    <h4><i class="fas fa-hands-helping"></i> 10. Kolaborasi Digital</h4>
+                    <p>Bekerja sama dengan orang lain menggunakan alat digital untuk mencapai tujuan bersama.</p>
+                    <div class="materi-content">
+                        <div class="definition-box">
+                            <div class="definition-title"><i class="fas fa-book"></i> Pengertian</div>
+                            <p>Kolaborasi digital adalah kerja sama antara individu atau kelompok yang dilakukan melalui platform digital untuk menyelesaikan tugas atau proyek bersama.</p>
+                        </div>
+                        <p><strong>Alat Kolaborasi Digital:</strong></p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Google Workspace (Docs, Sheets, Slides)</li>
+                            <li>Microsoft Teams</li>
+                            <li>Project management tools (Trello, Asana)</li>
+                            <li>Cloud storage (Google Drive, Dropbox)</li>
+                            <li>Version control (GitHub)</li>
+                        </ul>
+                        <p><strong>Tips Kolaborasi Efektif:</strong> Tetapkan peran yang jelas, gunakan alat yang sesuai, komunikasi terbuka, dan hargai kontribusi setiap anggota.</p>
+                    </div>
+                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+            
+            <div class="important-note">
+                <h4><i class="fas fa-exclamation-triangle"></i> Catatan Penting:</h4>
+                <p>Kesepuluh materi di atas saling berkaitan. Untuk menjadi pengguna digital yang bertanggung jawab, kamu harus menguasai semuanya, bukan hanya satu atau dua aspek saja.</p>
+            </div>
+        </section>
+        
+        <!-- Kuis Interaktif -->
+        <section class="content-section" id="kuis">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h2 class="section-title">Kuis Interaktif (10 Soal)</h2>
+            </div>
+            
+            <p style="margin-bottom: 25px; font-size: 1.2rem;">Uji pemahamanmu tentang bermedia digital dengan kuis berikut! Pilih jawaban yang paling tepat.</p>
+            
+            <div class="quiz-game">
+                <!-- Soal 1 -->
+                <div class="question-card">
+                    <h4>1. Apa yang dimaksud dengan "phishing" dalam keamanan digital?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="a" hidden>
+                        A. Teknik memancing ikan digital
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="b" hidden>
+                        B. Upaya menipu untuk mendapatkan informasi sensitif seperti password
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="c" hidden>
+                        C. Metode memperbaiki foto digital
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="d" hidden>
+                        D. Cara membuat kata sandi yang kuat
+                    </label>
+                </div>
+                
+                <!-- Soal 2 -->
+                <div class="question-card">
+                    <h4>2. Manakah yang termasuk contoh etika digital (netiket) yang baik?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="a" hidden>
+                        A. Menggunakan huruf besar seluruhnya saat berkomentar
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="b" hidden>
+                        B. Menyebarkan informasi tanpa memverifikasi kebenarannya
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="c" hidden>
+                        C. Menghargai pendapat orang lain dalam diskusi online
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="d" hidden>
+                        D. Menggunakan foto orang lain tanpa izin
+                    </label>
+                </div>
+                
+                <!-- Soal 3 -->
+                <div class="question-card">
+                    <h4>3. Bagaimana cara terbaik mengidentifikasi berita hoaks?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="a" hidden>
+                        A. Percaya saja jika banyak yang membagikan
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="b" hidden>
+                        B. Memeriksa sumber, penulis, dan cross-check dengan media terpercaya
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="c" hidden>
+                        C. Berita yang menarik pasti benar
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="d" hidden>
+                        D. Berita yang membuat takut biasanya hoaks
+                    </label>
+                </div>
+                
+                <!-- Soal 4 -->
+                <div class="question-card">
+                    <h4>4. Mengapa penting untuk membatasi waktu penggunaan gadget?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="a" hidden>
+                        A. Agar tidak ketahuan orang tua
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="b" hidden>
+                        B. Untuk menjaga kesehatan fisik dan mental
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="c" hidden>
+                        C. Supaya baterai gadget awet
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="d" hidden>
+                        D. Karena aturan sekolah
+                    </label>
+                </div>
+                
+                <!-- Soal 5 -->
+                <div class="question-card">
+                    <h4>5. Apa yang dimaksud dengan "kreativitas digital"?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="a" hidden>
+                        A. Kemampuan membuat akun di semua media sosial
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="b" hidden>
+                        B. Bisa menggunakan semua fitur smartphone
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="c" hidden>
+                        C. Menggunakan teknologi untuk mengekspresikan ide secara kreatif
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="d" hidden>
+                        D. Bermain game dengan level tertinggi
+                    </label>
+                </div>
+                
+                <!-- Soal 6 -->
+                <div class="question-card">
+                    <h4>6. Data apa yang sebaiknya TIDAK dibagikan di media sosial?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="a" hidden>
+                        A. Alamat rumah lengkap dan nomor telepon pribadi
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="b" hidden>
+                        B. Makanan favorit
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="c" hidden>
+                        C. Hobi dan minat
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="d" hidden>
+                        D. Foto liburan (tanpa lokasi spesifik)
+                    </label>
+                </div>
+                
+                <!-- Soal 7 -->
+                <div class="question-card">
+                    <h4>7. Apa yang harus dilakukan jika menemukan konten cyberbullying?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="a" hidden>
+                        A. Ikut menyebarkan konten tersebut
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="b" hidden>
+                        B. Abaikan saja
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="c" hidden>
+                        C. Laporkan ke platform dan beri tahu orang dewasa
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="d" hidden>
+                        D. Balas dengan komentar yang sama kasar
+                    </label>
+                </div>
+                
+                <!-- Soal 8 -->
+                <div class="question-card">
+                    <h4>8. Apa fungsi utama dari media digital sebagai platform edukasi?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="a" hidden>
+                        A. Hanya untuk hiburan dan bermain game
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="b" hidden>
+                        B. Sebagai alat pembelajaran dan pengembangan diri
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="c" hidden>
+                        C. Untuk mengunggah foto selfie setiap hari
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="d" hidden>
+                        D. Agar terlihat keren di depan teman
+                    </label>
+                </div>
+                
+                <!-- Soal 9 -->
+                <div class="question-card">
+                    <h4>9. Apa yang dimaksud dengan "privacy settings" pada media sosial?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="a" hidden>
+                        A. Pengaturan untuk mengubah warna tema aplikasi
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="b" hidden>
+                        B. Pengaturan untuk mengontrol siapa yang bisa melihat konten kita
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="c" hidden>
+                        C. Fitur untuk menambah jumlah followers
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="d" hidden>
+                        D. Cara untuk menghapus akun media sosial
+                    </label>
+                </div>
+                
+                <!-- Soal 10 -->
+                <div class="question-card">
+                    <h4>10. Mengapa penting untuk melakukan update software secara berkala?</h4>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="a" hidden>
+                        A. Agar tampilan aplikasi selalu baru
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="b" hidden>
+                        B. Untuk mendapatkan fitur keamanan terbaru dan memperbaiki bug
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="c" hidden>
+                        C. Supaya tidak ketinggalan tren
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="d" hidden>
+                        D. Karena notifikasi update sangat mengganggu
+                    </label>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn btn-primary" id="submitQuiz">
+                    <i class="fas fa-paper-plane"></i> Kumpulkan Jawaban Kuis
+                </button>
+                <button class="action-btn btn-secondary" id="resetQuiz">
+                    <i class="fas fa-redo"></i> Ulangi Kuis
+                </button>
+            </div>
+            
+            <div class="result-display" id="quizResult">
+                <h3 style="margin-bottom: 20px; font-size: 2rem;">Hasil Kuis Bermedia Digital</h3>
+                <div class="result-score" id="scoreDisplay">0/10</div>
+                <p id="resultMessage" style="font-size: 1.3rem; margin-bottom: 25px;"></p>
+                <button class="action-btn btn-secondary" id="closeResult">
+                    <i class="fas fa-times"></i> Tutup Hasil
+                </button>
+            </div>
+        </section>
+        
+        <!-- Tugas Essay -->
+        <section class="content-section" id="tugas">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h2 class="section-title">Tugas Essay (5 Soal)</h2>
+            </div>
+            
+            <p style="margin-bottom: 30px; font-size: 1.2rem;">Jawab pertanyaan berikut dengan pemikiranmu sendiri. Klik pada pertanyaan untuk menampilkan kotak jawaban!</p>
+            
+            <div class="materi-container">
+                <div class="question-card" onclick="toggleEssayInput(1)">
+                    <h4>1. Menurut pendapatmu, mengapa remaja mudah terpengaruh oleh tren di media sosial?</h4>
+                    <textarea class="essay-input" id="essay1" placeholder="Klik untuk menulis jawaban..." style="display: none; width: 100%; height: 150px; padding: 15px; border-radius: 10px; border: 2px solid rgba(255, 107, 0, 0.3); font-family: 'Poppins', sans-serif; font-size: 1rem;"></textarea>
+                </div>
+                
+                <div class="question-card" onclick="toggleEssayInput(2)">
+                    <h4>2. Bagaimana cara melindungi privasi di media sosial tanpa mengisolasi diri dari pertemanan?</h4>
+                    <textarea class="essay-input" id="essay2" placeholder="Klik untuk menulis jawaban..." style="display: none; width: 100%; height: 150px; padding: 15px; border-radius: 10px; border: 2px solid rgba(255, 107, 0, 0.3); font-family: 'Poppins', sans-serif; font-size: 1rem;"></textarea>
+                </div>
+                
+                <div class="question-card" onclick="toggleEssayInput(3)">
+                    <h4>3. Ceritakan pengalaman pribadimu tentang dampak positif media digital untuk pembelajaran!</h4>
+                    <textarea class="essay-input" id="essay3" placeholder="Klik untuk menulis jawaban..." style="display: none; width: 100%; height: 150px; padding: 15px; border-radius: 10px; border: 2px solid rgba(255, 107, 0, 0.3); font-family: 'Poppins', sans-serif; font-size: 1rem;"></textarea>
+                </div>
+                
+                <div class="question-card" onclick="toggleEssayInput(4)">
+                    <h4>4. Apa rencanamu untuk menjadi kreator konten digital yang positif dan bermanfaat?</h4>
+                    <textarea class="essay-input" id="essay4" placeholder="Klik untuk menulis jawaban..." style="display: none; width: 100%; height: 150px; padding: 15px; border-radius: 10px; border: 2px solid rgba(255, 107, 0, 0.3); font-family: 'Poppins', sans-serif; font-size: 1rem;"></textarea>
+                </div>
+                
+                <div class="question-card" onclick="toggleEssayInput(5)">
+                    <h4>5. Bagaimana kamu akan membantu teman yang menjadi korban cyberbullying?</h4>
+                    <textarea class="essay-input" id="essay5" placeholder="Klik untuk menulis jawaban..." style="display: none; width: 100%; height: 150px; padding: 15px; border-radius: 10px; border: 2px solid rgba(255, 107, 0, 0.3); font-family: 'Poppins', sans-serif; font-size: 1rem;"></textarea>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn btn-primary" id="saveEssay">
+                    <i class="fas fa-save"></i> Simpan Jawaban Essay
+                </button>
+                <button class="action-btn btn-secondary" id="printEssay">
+                    <i class="fas fa-print"></i> Cetak Jawaban
+                </button>
+                <button class="action-btn btn-secondary" id="clearEssay">
+                    <i class="fas fa-trash"></i> Hapus Semua Jawaban
+                </button>
+            </div>
+            
+            <div class="result-display" id="essayResult" style="background: #4CAF50; display: none;">
+                <h3 style="margin-bottom: 20px;">Tugas Essay Tersimpan!</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">Jawaban essay Anda telah disimpan dengan aman. Anda dapat mengeditnya kembali sebelum dikumpulkan.</p>
+                <p style="font-size: 1.1rem;"><strong>Catatan:</strong> Essay ini akan dinilai oleh guru Anda.</p>
+                <button class="action-btn btn-secondary" id="closeEssayResult" style="margin-top: 20px;">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </section>
+        
+        <!-- Kesimpulan -->
+        <section class="content-section" id="kesimpulan">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-flag-checkered"></i>
+                </div>
+                <h2 class="section-title">Kesimpulan & Refleksi</h2>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 40px;">
+                <div style="font-size: 2.5rem; color: var(--orange-primary); margin-bottom: 20px;">
+                    <i class="fas fa-trophy"></i> SELAMAT!
+                </div>
+                <p style="font-size: 1.4rem; line-height: 1.8; max-width: 900px; margin: 0 auto;">
+                    Kamu telah menyelesaikan materi lengkap <strong>Bermedia Digital</strong> yang disusun oleh <strong>Frit Fanggidae, S.Pd.</strong>.
+                </p>
+            </div>
+            
+            <div class="definition-box">
+                <div class="definition-title">
+                    <i class="fas fa-key"></i> 5 Kunci Sukses Bermedia Digital
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin-top: 25px;">
+                    <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);">
+                        <div style="background: var(--orange-gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.8rem; font-weight: bold;">1</div>
+                        <h4 style="color: var(--orange-primary); margin-bottom: 10px;">Bijak</h4>
+                        <p>Pilih konten yang berkualitas, bermanfaat, dan sesuai usia</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);">
+                        <div style="background: var(--orange-gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.8rem; font-weight: bold;">2</div>
+                        <h4 style="color: var(--orange-primary); margin-bottom: 10px;">Kreatif</h4>
+                        <p>Gunakan teknologi untuk menghasilkan karya orisinal dan positif</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);">
+                        <div style="background: var(--orange-gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.8rem; font-weight: bold;">3</div>
+                        <h4 style="color: var(--orange-primary); margin-bottom: 10px;">Bertanggung Jawab</h4>
+                        <p>Pertimbangkan konsekuensi sebelum mengunggah konten</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);">
+                        <div style="background: var(--orange-gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.8rem; font-weight: bold;">4</div>
+                        <h4 style="color: var(--orange-primary); margin-bottom: 10px;">Kritis</h4>
+                        <p>Analisis dan verifikasi informasi sebelum mempercayainya</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);">
+                        <div style="background: var(--orange-gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.8rem; font-weight: bold;">5</div>
+                        <h4 style="color: var(--orange-primary); margin-bottom: 10px;">Seimbang</h4>
+                        <p>Jaga keseimbangan antara kehidupan digital dan dunia nyata</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px; padding: 30px; border-radius: 20px; background: var(--orange-gradient); color: white;">
+                <p style="font-size: 1.8rem; font-weight: 600; margin-bottom: 15px;">
+                    <i class="fas fa-quote-left"></i> Teknologi adalah alat yang luar biasa, 
+                    <br>tapi kamulah yang menentukan bagaimana menggunakannya!
+                </p>
+                <p style="font-size: 1.4rem; font-style: italic;">- Frit Fanggidae, S.Pd. -</p>
+            </div>
+            
+            <div class="action-buttons" style="margin-top: 40px;">
+                <button class="action-btn btn-primary" id="finishCourse">
+                    <i class="fas fa-certificate"></i> Selesaikan Kursus Ini
+                </button>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="creative-footer">
+            <p class="footer-quote">
+                "Jadilah generasi yang tidak hanya pandai menggunakan teknologi, tetapi juga bijak dalam memanfaatkannya untuk kebaikan bersama."
+            </p>
+            <p style="font-size: 1.2rem; margin-bottom: 10px;">
+                <strong>Materi Bermedia Digital Lengkap untuk Kelas VIII</strong>
+            </p>
+            <p style="margin-bottom: 20px;">
+                Disusun oleh: <strong>Frit Fanggidae, S.Pd.</strong> | © 2023 | Hak Cipta Dilindungi Undang-Undang
+            </p>
+            <div style="margin-top: 25px;">
+                <span style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 10px 25px; border-radius: 25px; margin: 0 8px; font-size: 0.9rem;">
+                    <i class="fas fa-heart"></i> Pendidikan Digital Berkualitas
+                </span>
+                <span style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 10px 25px; border-radius: 25px; margin: 0 8px; font-size: 0.9rem;">
+                    <i class="fas fa-rocket"></i> Pembelajaran Interaktif
+                </span>
+                <span style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 10px 25px; border-radius: 25px; margin: 0 8px; font-size: 0.9rem;">
+                    <i class="fas fa-users"></i> Untuk Generasi Digital Indonesia
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Inisialisasi background dinamis
+        const dynamicBg = document.getElementById('dynamicBg');
+        const colors = ['rgba(255, 107, 0, 0.1)', 'rgba(255, 140, 66, 0.1)', 'rgba(255, 169, 92, 0.1)'];
+        
+        for (let i = 0; i < 25; i++) {
+            const shape = document.createElement('div');
+            shape.classList.add('floating-shape');
+            
+            const size = Math.random() * 150 + 50;
+            shape.style.width = `${size}px`;
+            shape.style.height = `${size}px`;
+            
+            shape.style.left = `${Math.random() * 100}%`;
+            shape.style.top = `${Math.random() * 100}%`;
+            
+            shape.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            shape.style.animationDelay = `${Math.random() * 20}s`;
+            shape.style.animationDuration = `${Math.random() * 25 + 15}s`;
+            
+            dynamicBg.appendChild(shape);
+        }
+        
+        // Expand/Collapse Materi Cards
+        function toggleExpand(card) {
+            card.classList.toggle('expanded');
+            card.classList.toggle('active');
+            updateProgress();
+        }
+        
+        // Progress Tracking
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        let progress = 0;
+        let completedCards = new Set();
+        
+        function updateProgress() {
+            // Hitung materi yang sudah dibaca (expanded)
+            const expandedCards = document.querySelectorAll('.materi-card.expanded');
+            const allCards = document.querySelectorAll('.materi-card');
+            
+            // Tambah ke completedCards
+            expandedCards.forEach(card => {
+                const cardTitle = card.querySelector('h4').textContent;
+                completedCards.add(cardTitle);
+            });
+            
+            // Hitung progress
+            progress = (completedCards.size / allCards.length) * 100;
+            
+            // Update UI
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `${Math.round(progress)}% Terselesaikan (${completedCards.size}/${allCards.length} materi)`;
+            
+            // Beri reward visual jika sudah 100%
+            if (progress >= 100) {
+                progressFill.style.animation = "pulse 2s infinite";
+                progressText.innerHTML = `<i class="fas fa-trophy"></i> 100% Selesai! Semua materi telah dikuasai!`;
+                
+                // Beri notifikasi
+                if (progress === 100) {
+                    setTimeout(() => {
+                        alert("🎉 SELAMAT! Anda telah menyelesaikan semua materi bermedia digital!");
+                    }, 500);
+                }
+            }
+        }
+        
+        // Essay Input Toggle
+        function toggleEssayInput(questionNum) {
+            const essayInput = document.getElementById(`essay${questionNum}`);
+            const isVisible = essayInput.style.display === 'block';
+            
+            // Sembunyikan semua essay input terlebih dahulu
+            document.querySelectorAll('.essay-input').forEach(input => {
+                input.style.display = 'none';
+            });
+            
+            // Tampilkan essay input yang dipilih
+            if (!isVisible) {
+                essayInput.style.display = 'block';
+                essayInput.focus();
+                
+                // Scroll ke textarea
+                essayInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+        
+        // Kuis Functionality
+        const quizOptions = document.querySelectorAll('.option-label');
+        quizOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const questionCard = this.closest('.question-card');
+                questionCard.querySelectorAll('.option-label').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+            });
+        });
+        
+        // Submit Kuis
+        document.getElementById('submitQuiz').addEventListener('click', function() {
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'c', 
+                q3: 'b',
+                q4: 'b',
+                q5: 'c',
+                q6: 'a',
+                q7: 'c',
+                q8: 'b',
+                q9: 'b',
+                q10: 'b'
+            };
+            
+            let score = 0;
+            const totalQuestions = 10;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption && selectedOption.value === correctAnswers[`q${i}`]) {
+                    score++;
+                }
+            }
+            
+            // Tampilkan hasil
+            const resultDiv = document.getElementById('quizResult');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const resultMessage = document.getElementById('resultMessage');
+            
+            scoreDisplay.textContent = `${score}/${totalQuestions}`;
+            
+            // Pesan berdasarkan skor
+            if (score === totalQuestions) {
+                resultMessage.innerHTML = `<i class="fas fa-crown"></i> LUAR BIASA! Kamu benar-benar menguasai materi bermedia digital dengan sempurna!`;
+                scoreDisplay.style.color = "#FFD700";
+            } else if (score >= 7) {
+                resultMessage.innerHTML = `<i class="fas fa-thumbs-up"></i> BAGUS SEKALI! Pemahamanmu tentang bermedia digital sudah sangat baik.`;
+                scoreDisplay.style.color = "#90EE90";
+            } else if (score >= 5) {
+                resultMessage.innerHTML = `<i class="fas fa-check-circle"></i> CUKUP BAIK! Masih ada beberapa hal yang perlu dipelajari kembali.`;
+                scoreDisplay.style.color = "#FFB74D";
+            } else {
+                resultMessage.innerHTML = `<i class="fas fa-book"></i> PERLU BELAJAR LAGI. Coba pelajari kembali materi di atas dan ulangi kuis!`;
+                scoreDisplay.style.color = "#FF6B6B";
+            }
+            
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+            
+            // Tambah progress
+            progress = Math.min(progress + (score * 2), 100);
+            updateProgress();
+        });
+        
+        // Reset Kuis
+        document.getElementById('resetQuiz').addEventListener('click', function() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            
+            document.querySelectorAll('.option-label').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            document.getElementById('quizResult').style.display = 'none';
+        });
+        
+        // Tutup Hasil Kuis
+        document.getElementById('closeResult').addEventListener('click', function() {
+            document.getElementById('quizResult').style.display = 'none';
+        });
+        
+        // Simpan Essay
+        document.getElementById('saveEssay').addEventListener('click', function() {
+            let allFilled = true;
+            let filledCount = 0;
+            
+            for (let i = 1; i <= 5; i++) {
+                const essay = document.getElementById(`essay${i}`).value.trim();
+                if (essay !== '') {
+                    filledCount++;
+                    localStorage.setItem(`essayAnswer${i}`, essay);
+                } else {
+                    allFilled = false;
+                }
+            }
+            
+            const essayResult = document.getElementById('essayResult');
+            
+            if (allFilled) {
+                essayResult.innerHTML = `
+                    <h3 style="margin-bottom: 20px;">Tugas Essay Tersimpan Lengkap!</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">Semua 5 jawaban essay telah disimpan dengan aman. Anda dapat mengeditnya kembali sebelum dikumpulkan.</p>
+                    <p style="font-size: 1.1rem;"><strong>Catatan:</strong> Essay ini akan dinilai oleh guru Anda.</p>
+                    <button class="action-btn btn-secondary" id="closeEssayResult" style="margin-top: 20px;">
+                        <i class="fas fa-times"></i> Tutup
+                    </button>
+                `;
+            } else {
+                essayResult.innerHTML = `
+                    <h3 style="margin-bottom: 20px;">Perhatian!</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">Sebanyak ${filledCount} dari 5 jawaban essay telah disimpan. Lengkapi semua jawaban untuk mendapatkan penilaian maksimal!</p>
+                    <p style="font-size: 1.1rem;"><strong>Pertanyaan yang belum diisi akan ditandai dengan border merah.</strong></p>
+                    <button class="action-btn btn-secondary" id="closeEssayResult" style="margin-top: 20px;">
+                        <i class="fas fa-times"></i> Tutup
+                    </button>
+                `;
+                
+                // Tandai textarea yang kosong
+                for (let i = 1; i <= 5; i++) {
+                    const essayTextarea = document.getElementById(`essay${i}`);
+                    if (essayTextarea.value.trim() === '') {
+                        essayTextarea.style.borderColor = '#e74c3c';
+                        essayTextarea.style.boxShadow = '0 0 8px rgba(231, 76, 60, 0.5)';
+                    } else {
+                        essayTextarea.style.borderColor = 'rgba(255, 107, 0, 0.3)';
+                        essayTextarea.style.boxShadow = 'none';
+                    }
+                }
+            }
+            
+            essayResult.style.display = 'block';
+            essayResult.scrollIntoView({ behavior: 'smooth' });
+            
+            // Update progress
+            progress = Math.min(progress + (filledCount * 3), 100);
+            updateProgress();
+            
+            // Update close button event listener
+            document.getElementById('closeEssayResult').addEventListener('click', function() {
+                document.getElementById('essayResult').style.display = 'none';
+            });
+        });
+        
+        // Cetak Essay
+        document.getElementById('printEssay').addEventListener('click', function() {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Jawaban Essay - Bermedia Digital</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 30px; line-height: 1.6; }
+                        h1 { color: #FF6B00; text-align: center; margin-bottom: 10px; }
+                        .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+                        .question { margin-bottom: 40px; page-break-inside: avoid; }
+                        .question-title { color: #FF6B00; font-weight: bold; font-size: 1.2rem; margin-bottom: 10px; }
+                        .answer { background: #f9f9f9; padding: 20px; border-left: 5px solid #FF6B00; margin-top: 10px; border-radius: 8px; white-space: pre-wrap; }
+                        .footer { text-align: center; margin-top: 50px; color: #666; font-size: 0.9rem; }
+                        @media print {
+                            body { padding: 20px; }
+                            .question { page-break-inside: avoid; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>Jawaban Essay - Materi Bermedia Digital</h1>
+                    <div class="subtitle">Disusun oleh: Frit Fanggidae, S.Pd. | Nama Siswa: _________________</div>
+                    <hr>
+            `);
+            
+            for (let i = 1; i <= 5; i++) {
+                const question = document.querySelector(`#essay${i}`).closest('.question-card').querySelector('h4').textContent;
+                const answer = document.getElementById(`essay${i}`).value || "(Belum diisi)";
+                
+                printWindow.document.write(`
+                    <div class="question">
+                        <div class="question-title">${question}</div>
+                        <div class="answer">${answer}</div>
+                    </div>
+                `);
+            }
+            
+            printWindow.document.write(`
+                <div class="footer">
+                    <p>Tugas Essay Bermedia Digital - Kelas VIII</p>
+                    <p>© 2023 - Disusun oleh Frit Fanggidae, S.Pd.</p>
+                </div>
+            `);
+            
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        });
+        
+        // Hapus Essay
+        document.getElementById('clearEssay').addEventListener('click', function() {
+            if (confirm("Apakah Anda yakin ingin menghapus semua jawaban essay?")) {
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById(`essay${i}`).value = '';
+                    localStorage.removeItem(`essayAnswer${i}`);
+                }
+                alert("Semua jawaban essay telah dihapus.");
+            }
+        });
+        
+        // Finish Course
+        document.getElementById('finishCourse').addEventListener('click', function() {
+            if (progress >= 70) {
+                alert(`🎓 SELAMAT! Anda telah menyelesaikan kursus Bermedia Digital dengan nilai ${Math.round(progress)}%!\n\nTerima kasih telah belajar dengan sungguh-sungguh. Tetap gunakan media digital dengan bijak!`);
+            } else {
+                alert(`📚 Anda telah menyelesaikan ${Math.round(progress)}% dari kursus ini.\n\nDisarankan untuk mempelajari kembali materi yang belum dikuasai sebelum menyelesaikan kursus.`);
+            }
+        });
+        
+        // Muat jawaban essay dari localStorage
+        window.addEventListener('load', function() {
+            for (let i = 1; i <= 5; i++) {
+                const savedAnswer = localStorage.getItem(`essayAnswer${i}`);
+                if (savedAnswer) {
+                    document.getElementById(`essay${i}`).value = savedAnswer;
+                }
+            }
+            
+            // Update progress awal
+            updateProgress();
+        });
+        
+        // Animasi judul
+        const titleElement = document.querySelector('.title-main');
+        
+        setInterval(() => {
+            titleElement.style.animation = "pulse 2s";
+            setTimeout(() => {
+                titleElement.style.animation = "";
+            }, 2000);
+        }, 10000);
+    </script>
+</body>
+</html>
